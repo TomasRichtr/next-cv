@@ -1,6 +1,6 @@
 import {
   isNil,
-} from "lodash";
+} from "lodash-es";
 import {
   Lucia,
   TimeSpan,

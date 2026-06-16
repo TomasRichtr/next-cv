@@ -2,7 +2,7 @@
 
 import {
   values,
-} from "lodash";
+} from "lodash-es";
 import {
   usePathname,
   useRouter,

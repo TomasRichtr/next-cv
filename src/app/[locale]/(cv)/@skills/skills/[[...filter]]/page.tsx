@@ -1,6 +1,6 @@
 import {
   isEmpty, isNil,
-} from "lodash";
+} from "lodash-es";
 import React from "react";
 
 import PageWrapper from "@/components/layout/page-wrapper";

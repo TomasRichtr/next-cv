@@ -2,7 +2,7 @@ import {
   filter,
   includes,
   map,
-} from "lodash";
+} from "lodash-es";
 import Link from "next/link";
 
 import SkillCheckbox from "@/components/skills/skill-checkbox";

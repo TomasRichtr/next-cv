@@ -6,7 +6,7 @@ import {
 import resourcesToBackend from "i18next-resources-to-backend";
 import {
   values,
-} from "lodash";
+} from "lodash-es";
 
 import {
   NAMESPACE,
@@ -14,23 +14,43 @@ import {
 
 import i18nConfig from "./i18n.config";
 
+const DEFAULT_NAMESPACES = values(NAMESPACE);
+
+interface TranslationResult {
+  i18n: ReturnType<typeof createInstance>;
+  resources: Resource;
+  t: ReturnType<typeof createInstance>["t"];
+}
+
+const translationsCache = new Map<string, TranslationResult>();
+
 const initTranslations = async (
   locale: string,
-  namespaces: string[] = values(NAMESPACE),
+  namespaces: string[] = DEFAULT_NAMESPACES,
   i18nInstance?: ReturnType<typeof createInstance>,
   resource?: Resource,
-) => {
-  i18nInstance = i18nInstance || createInstance();
+): Promise<TranslationResult> => {
+  const canCache = !i18nInstance && !resource && namespaces === DEFAULT_NAMESPACES;
+
+  if (canCache) {
+    const cached = translationsCache.get(locale);
+    if (cached) {
+      dayjs.locale(locale);
+      return cached;
+    }
+  }
+
+  const instance = i18nInstance || createInstance();
 
   if (!resource) {
-    i18nInstance.use(resourcesToBackend(
+    instance.use(resourcesToBackend(
       (lang: string, namespace: string) => {
         return import(`./${lang}/${namespace}.json`);
       },
     ));
   }
 
-  await i18nInstance.init({
+  await instance.init({
     lng: locale,
     resources: resource,
     fallbackLng: i18nConfig.defaultLocale,
@@ -44,11 +64,17 @@ const initTranslations = async (
 
   dayjs.locale(locale);
 
-  return {
-    i18n: i18nInstance,
-    resources: i18nInstance.services.resourceStore.data,
-    t: i18nInstance.t,
+  const result: TranslationResult = {
+    i18n: instance,
+    resources: instance.services.resourceStore.data,
+    t: instance.t,
   };
+
+  if (canCache) {
+    translationsCache.set(locale, result);
+  }
+
+  return result;
 };
 
 export default initTranslations;

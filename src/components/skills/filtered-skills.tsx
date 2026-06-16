@@ -3,7 +3,7 @@ import {
   map,
   orderBy,
   reduce,
-} from "lodash";
+} from "lodash-es";
 import React from "react";
 
 import SkillsGroup from "@/components/skills/skills-group";

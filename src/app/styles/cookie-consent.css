@@ -1,7 +1,7 @@
 [data-theme="light"] #cc-main {
   --cc-primary-color: var(--color-primary);
   --cc-bg: var(--color-base-100);
-  --cc-text: var(--color-primary);
+  --cc-text: var(--color-base-content);
   --cc-title-color: var(--color-primary);
   --cc-btn-primary-bg: var(--color-primary);
   --cc-btn-primary-color: var(--color-primary-content);
@@ -52,7 +52,7 @@
 #cc-main {
   --cc-primary-color: var(--color-primary);
   --cc-bg: var(--color-base-100);
-  --cc-text: var(--color-primary);
+  --cc-text: var(--color-base-content);
   --cc-title-color: var(--color-primary);
   --cc-btn-primary-bg: var(--color-primary);
   --cc-btn-primary-color: var(--color-primary-content);

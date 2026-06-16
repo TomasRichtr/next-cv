@@ -3,7 +3,7 @@
 import dayjs from "dayjs";
 import {
   last,
-} from "lodash";
+} from "lodash-es";
 import {
   Trans,
 } from "react-i18next";

@@ -1,6 +1,6 @@
 import {
   isError, isObject, has,
-} from "lodash";
+} from "lodash-es";
 
 import {
   QuoteError, QUOTE_ERROR_KEYS,

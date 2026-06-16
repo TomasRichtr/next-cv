@@ -2,7 +2,7 @@
 
 import {
   get, isEmpty,
-} from "lodash";
+} from "lodash-es";
 import {
   useCallback, useEffect, useState,
 } from "react";

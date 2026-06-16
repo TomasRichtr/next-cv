@@ -2,7 +2,7 @@
 
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 import {
-  useParams, useRouter,
+  useParams,
 } from "next/navigation";
 import {
   useEffect, useRef,
@@ -32,7 +32,6 @@ const CookieConsent = () => {
   const dispatch = useAppDispatch();
   const params = useParams();
   const currentLocale = params.locale as string;
-  const router = useRouter();
   const isInitialized = useRef(false);
 
   useEffect(() => {
@@ -43,7 +42,6 @@ const CookieConsent = () => {
         authentication: authConsent,
         preferences: prefConsent,
       }));
-      router.refresh();
     };
 
     let currentAuthConsent = false;
@@ -128,7 +126,6 @@ const CookieConsent = () => {
   }, [
     dispatch,
     currentLocale,
-    router,
   ]);
 
   return null;

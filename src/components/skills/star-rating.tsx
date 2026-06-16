@@ -1,6 +1,6 @@
 import {
   range,
-} from "lodash";
+} from "lodash-es";
 
 interface StarRatingProps {
   degree: number;

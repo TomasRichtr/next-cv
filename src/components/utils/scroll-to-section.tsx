@@ -2,7 +2,7 @@
 
 import {
   compact, isEmpty, last, startsWith,
-} from "lodash";
+} from "lodash-es";
 import {
   usePathname,
 } from "next/navigation";

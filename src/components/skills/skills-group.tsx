@@ -1,6 +1,6 @@
 import {
   map,
-} from "lodash";
+} from "lodash-es";
 import React from "react";
 
 import SlideIn from "@/components/animators/slide-in";

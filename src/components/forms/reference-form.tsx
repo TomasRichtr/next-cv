@@ -1,7 +1,7 @@
 "use client";
 import {
   debounce,
-} from "lodash";
+} from "lodash-es";
 import {
   useActionState,
   useEffect,

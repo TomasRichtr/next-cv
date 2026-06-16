@@ -1,7 +1,7 @@
 import {
   head,
   isEmpty,
-} from "lodash";
+} from "lodash-es";
 import {
   NextResponse,
 } from "next/server";
