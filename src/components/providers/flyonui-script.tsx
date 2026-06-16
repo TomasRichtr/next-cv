@@ -1,9 +1,6 @@
 "use client";
 
 import {
-  isFunction,
-} from "lodash";
-import {
   usePathname,
 } from "next/navigation";
 import {
@@ -14,61 +11,72 @@ import {
 } from "tailwindcss-intersect";
 
 
-const loadFlyonUI = async () => {
-  return import("flyonui/flyonui");
+let flyonuiLoadPromise: Promise<typeof import("flyonui/flyonui")> | null = null;
+
+const loadFlyonUI = () => {
+  if (!flyonuiLoadPromise) {
+    flyonuiLoadPromise = import("flyonui/flyonui");
+  }
+  return flyonuiLoadPromise;
+};
+
+const runAutoInit = (signal: AbortSignal) => {
+  if (typeof window === "undefined") return;
+  if (window.HSStaticMethods?.autoInit) {
+    try {
+      window.HSStaticMethods.autoInit();
+    } catch (error) {
+      console.error("FlyonUI autoInit failed:", error);
+    }
+    return;
+  }
+
+  let attempts = 0;
+  const maxAttempts = 10;
+  const interval = setInterval(() => {
+    if (signal.aborted) {
+      clearInterval(interval);
+      return;
+    }
+    if (window.HSStaticMethods?.autoInit) {
+      try {
+        window.HSStaticMethods.autoInit();
+      } catch (error) {
+        console.error("FlyonUI autoInit failed:", error);
+      }
+      clearInterval(interval);
+    } else if (++attempts >= maxAttempts) {
+      clearInterval(interval);
+    }
+  }, 50);
 };
 
 const FlyonuiScript = () => {
   const path = usePathname();
 
   useEffect(() => {
-    const initFlyonUI = async () => {
-      try {
-        await loadFlyonUI();
-      } catch (error) {
-        console.error("Failed to load FlyonUI:", error);
-      }
-    };
-
-    initFlyonUI();
+    loadFlyonUI().catch((error) => {
+      console.error("Failed to load FlyonUI:", error);
+    });
+    Observer.start();
   }, []);
 
   useEffect(() => {
-    const initComponents = async () => {
-      if (document.readyState !== "loading") {
-        initComponentsNow();
-      } else {
-        document.addEventListener("DOMContentLoaded", initComponentsNow);
-      }
+    const abortController = new AbortController();
 
-      Observer.start();
-    };
+    if (document.readyState !== "loading") {
+      runAutoInit(abortController.signal);
+    } else {
+      document.addEventListener(
+        "DOMContentLoaded",
+        () => runAutoInit(abortController.signal),
+        {
+          once: true,
+        },
+      );
+    }
 
-    const initComponentsNow = () => {
-      const attempts = [
-        0,
-        50,
-        100,
-        200,
-        500,
-      ];
-
-      attempts.forEach((delay, index) => {
-        setTimeout(() => {
-          if (isFunction(window.HSStaticMethods?.autoInit)) {
-            try {
-              window.HSStaticMethods.autoInit();
-            } catch (error) {
-              console.error("FlyonUI autoInit failed:", error);
-            }
-          } else if (index === attempts.length - 1) {
-            console.warn("FlyonUI HSStaticMethods not available after multiple attempts");
-          }
-        }, delay);
-      });
-    };
-
-    initComponents();
+    return () => abortController.abort();
   }, [path]);
 
   return null;

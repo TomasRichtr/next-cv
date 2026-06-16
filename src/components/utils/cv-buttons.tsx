@@ -31,19 +31,28 @@ export const CvButtons = () => {
   const pathWithoutLocale = locale ? pathname.replace(`/${locale}`, "") || "/" : pathname;
 
   useEffect(() => {
+    let frame = 0;
     const handleScroll = () => {
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const fromBottomOffset = 25;
-      const isAtBottom = windowHeight + scrollTop >= documentHeight - fromBottomOffset;
-      setIsAtBottom(isAtBottom);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const fromBottomOffset = 25;
+        const isAtBottom = windowHeight + scrollTop >= documentHeight - fromBottomOffset;
+        setIsAtBottom(isAtBottom);
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const getNextRoute = () => {

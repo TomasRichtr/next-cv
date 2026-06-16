@@ -13,39 +13,37 @@ import {
 import {
   Sections,
 } from "@/constants/cv";
-import {
-  sleep,
-} from "@/utils";
 
 const ScrollToSection = () => {
   const pathName = usePathname();
 
   useEffect(() => {
-    const scrollToSection = async () => {
-      await sleep(500);
-      if (pathName === "/") {
-        const section = document.querySelector(`#${Sections.Home}`);
+    const scrollToSection = () => {
+      requestAnimationFrame(() => {
+        if (pathName === "/") {
+          const section = document.querySelector(`#${Sections.Home}`);
 
-        section?.scrollIntoView();
-        return;
-      }
-
-      let id;
-      if (startsWith(pathName, `/${Sections.Skills}/`)) {
-        id = Sections.Skills;
-      } else {
-        const pathParts = compact(pathName.split("/"));
-        if (!isEmpty(pathParts)) {
-          id = last(pathParts);
+          section?.scrollIntoView();
+          return;
         }
-      }
 
-      if (id) {
-        const section = document.querySelector(`#${id}`);
-        section?.scrollIntoView({
-          behavior: "smooth",
-        });
-      }
+        let id;
+        if (startsWith(pathName, `/${Sections.Skills}/`)) {
+          id = Sections.Skills;
+        } else {
+          const pathParts = compact(pathName.split("/"));
+          if (!isEmpty(pathParts)) {
+            id = last(pathParts);
+          }
+        }
+
+        if (id) {
+          const section = document.querySelector(`#${id}`);
+          section?.scrollIntoView({
+            behavior: "smooth",
+          });
+        }
+      });
     };
 
     scrollToSection();

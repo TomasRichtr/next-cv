@@ -38,7 +38,8 @@ const initTranslations = async (
     defaultNS: namespaces[0],
     fallbackNS: namespaces[0],
     ns: namespaces,
-    preload: resource ? [] : i18nConfig.locales,
+    preload: resource ? [] : [locale],
+    partialBundledLanguages: true,
   });
 
   dayjs.locale(locale);

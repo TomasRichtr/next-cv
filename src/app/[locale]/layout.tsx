@@ -1,5 +1,4 @@
 import "../globals.css";
-import "devicon/devicon.min.css";
 import {
   Analytics,
 } from "@vercel/analytics/next";
@@ -13,7 +12,7 @@ import {
   cookies,
 } from "next/headers";
 import React, {
-  ReactNode,
+  ReactNode, cache,
 } from "react";
 
 import MainFooter from "@/components/footer/main-footer";
@@ -40,11 +39,42 @@ import {
 const font = Ubuntu({
   weight: "500",
   subsets: ["latin-ext"],
+  display: "swap",
 });
 
 export const metadata = {
   title: APP_TITLE,
 };
+
+const getInitialTheme = cache(async () => {
+  const cookieStore = await cookies();
+  const themeCookie = cookieStore.get(`${APP_NAME}:theme`)?.value;
+  const manualThemeCookie = cookieStore.get(`${APP_NAME}:manualTheme`)?.value;
+
+  let currentTheme = ThemeMode.Auto;
+  let manualTheme = Theme.Light;
+
+  try {
+    if (themeCookie) {
+      currentTheme = JSON.parse(themeCookie);
+    }
+    if (manualThemeCookie) {
+      manualTheme = JSON.parse(manualThemeCookie);
+    }
+  } catch (error) {
+    console.error("Error parsing theme cookies:", error);
+  }
+
+  if (currentTheme === ThemeMode.Manual) {
+    return manualTheme;
+  }
+
+  return null;
+});
+
+const getCachedAuthSession = cache(async () => {
+  return verifyAuthSession();
+});
 
 const RootLayout = async ({
   children, params,
@@ -59,34 +89,7 @@ const RootLayout = async ({
 
   const {
     user,
-  } = await verifyAuthSession();
-
-  const getInitialTheme = async () => {
-    "use server";
-    const cookieStore = await cookies();
-    const themeCookie = cookieStore.get(`${APP_NAME}:theme`)?.value;
-    const manualThemeCookie = cookieStore.get(`${APP_NAME}:manualTheme`)?.value;
-
-    let currentTheme = ThemeMode.Auto;
-    let manualTheme = Theme.Light;
-
-    try {
-      if (themeCookie) {
-        currentTheme = JSON.parse(themeCookie);
-      }
-      if (manualThemeCookie) {
-        manualTheme = JSON.parse(manualThemeCookie);
-      }
-    } catch (error) {
-      console.error("Error parsing theme cookies:", error);
-    }
-
-    if (currentTheme === ThemeMode.Manual) {
-      return manualTheme;
-    }
-
-    return null;
-  };
+  } = await getCachedAuthSession();
 
   const initialTheme = await getInitialTheme();
 

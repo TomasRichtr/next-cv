@@ -2,7 +2,6 @@
 
 import React from "react";
 
-import "devicon/devicon.min.css";
 import WithSkeleton from "@/components/layout/with-skeleton";
 import {
   DEV_ICONS_MAP,
