@@ -21,6 +21,7 @@
   --cc-secondary-color: var(--color-secondary);
   --cc-btn-primary-hover-bg: var(--color-secondary-content);
   --cc-btn-primary-hover-border-color: transparent;
+  --cc-modal-ring: none;
 }
 
 [data-theme="dark"] #cc-main {
@@ -47,6 +48,13 @@
   --cc-secondary-color: var(--color-base-content);
   --cc-btn-primary-hover-bg: oklch(calc(var(--color-primary) * 0.8));
   --cc-btn-primary-hover-border-color: transparent;
+  --cc-modal-ring: 1px solid var(--color-primary);
+}
+
+#cc-main .cm,
+#cc-main .pm {
+  outline: var(--cc-modal-ring, none);
+  outline-offset: -1px;
 }
 
 #cc-main {
@@ -70,7 +78,8 @@
   --cc-overlay-bg: rgb(0 0 0 / 40%);
   --cc-cookie-category-block-bg: var(--color-base-200);
   --cc-cookie-category-block-hover-bg: var(--color-neutral);
-  --cc-secondary-color: var(--color-primary-content);
+  --cc-secondary-color: var(--color-base-content);
   --cc-btn-primary-hover-bg: var(--color-primary-content);
   --cc-btn-primary-hover-border-color: transparent;
+  --cc-modal-ring: 1px solid var(--color-primary);
 }
