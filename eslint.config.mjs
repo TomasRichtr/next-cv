@@ -220,6 +220,7 @@ const eslintConfig = [
         "error",
         2,
         {
+          "SwitchCase": 0,
           "ignoredNodes": [
             "JSXElement",
             "JSXElement > *",

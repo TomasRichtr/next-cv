@@ -67,6 +67,7 @@ const ErrorCard = () => {
   }, [handleApiError]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState runs after `await`
     fetchQuote();
   }, [fetchQuote]);
 

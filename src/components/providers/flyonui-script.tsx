@@ -8,7 +8,7 @@ import {
 } from "react";
 import {
   Observer,
-} from "tailwindcss-intersect";
+} from "tailwindcss-intersect/observer";
 
 
 let flyonuiLoadPromise: Promise<typeof import("flyonui/flyonui")> | null = null;

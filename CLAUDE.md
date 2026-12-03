@@ -32,7 +32,7 @@ Next.js 15 App Router CV/portfolio website with an admin interface, session-base
 - `src/app/[locale]/(auth)/` — login/signup route group
 - `src/app/[locale]/(cv)/` — CV display route group
 - `src/app/api/` — API routes (e.g. `/api/quote`)
-- `src/middleware.ts` — handles i18n routing and cookie consent logic
+- `src/proxy.ts` — handles i18n routing and cookie consent logic
 
 ### Data layer
 
@@ -48,7 +48,7 @@ Redux Toolkit (`src/store/`) with slices for app and reference state.
 
 ### i18n
 
-i18next + next-i18n-router. Translation files in `src/locales/en/` and `src/locales/cs/`. The `[locale]` segment in the URL is the source of truth; middleware also sanitizes a locale cookie based on cookie consent preferences.
+i18next + next-i18n-router. Translation files in `src/locales/en/` and `src/locales/cs/`. The `[locale]` segment in the URL is the source of truth; the proxy also sanitizes a locale cookie based on cookie consent preferences.
 
 ### File storage
 

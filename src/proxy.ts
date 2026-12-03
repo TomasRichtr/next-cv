@@ -24,7 +24,7 @@ const sanitizeLocaleCookie = (request: NextRequest, response: NextResponse) => {
   }
 };
 
-export const middleware = (request: NextRequest) => {
+export const proxy = (request: NextRequest) => {
   const response = i18nRouter(request, i18nConfig);
 
   sanitizeLocaleCookie(request, response);
