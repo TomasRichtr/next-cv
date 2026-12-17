@@ -72,6 +72,7 @@ const FilteredSkills = ({
       skills: [
         SKILLS.GIT,
         SKILLS.DOCKER,
+        SKILLS.JENKINS,
         SKILLS.NETLIFY_FUNCTIONS,
       ],
     },

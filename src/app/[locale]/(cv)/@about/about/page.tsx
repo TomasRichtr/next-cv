@@ -19,8 +19,8 @@ const AboutPage = async ({
 
   return (
     <PageWrapper
-      title="About Me"
-      description="Full-stack developer with 5+ years of experience specializing in Vue.js and React across multiple industries"
+      title={t("about.heading")}
+      description={t("about.subtitle")}
       className="pt-30 mx-0!"
     >
       <div

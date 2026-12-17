@@ -6,9 +6,12 @@ import Card from "@/components/utils/card";
 import {
   EXPERIENCES,
 } from "@/constants/cv";
+import {
+  Translate,
+} from "@/types";
 
 interface ExperienceTimelineProps {
-  t: (key: string) => string;
+  t: Translate;
 }
 
 const ExperienceTimeline = ({

@@ -1,46 +1,48 @@
-import dayjs from "dayjs";
+import dayjs, {
+  Dayjs,
+} from "dayjs";
 
 import {
   Experience,
 } from "@/constants/cv";
+import {
+  Translate,
+} from "@/types";
 
 interface TimelineDateHeaderProps {
   experience: Experience;
-  t: (key: string) => string;
+  t: Translate;
 }
 
 const TimelineDateHeader = ({
-  experience,
+  experience: {
+    startDate, endDate,
+  },
   t,
 }: TimelineDateHeaderProps) => {
-  const formatDateRange = (experience: Experience) => {
-    const start = experience.startDate.format("MMM YYYY");
-    const end = experience.endDate ? experience.endDate.format("MMM YYYY") : t("experiences.present");
+  const formatDate = (date: Dayjs) => t("experiences.date", {
+    date: date.toDate(),
+  });
+  const start = formatDate(startDate);
+  const end = endDate ? formatDate(endDate) : t("experiences.present");
 
-    const startMoment = experience.startDate;
-    const endMoment = experience.endDate || dayjs();
-    const months = endMoment.diff(startMoment, "month");
-    const years = Math.floor(months / 12);
-    const remainingMonths = months % 12;
-
-    let duration = "";
-    if (years > 0) {
-      duration = `${years} year${years > 1 ? "s" : ""}`;
-      if (remainingMonths > 0) {
-        duration += ` ${remainingMonths} month${remainingMonths > 1 ? "s" : ""}`;
-      }
-    } else {
-      duration = `${months} month${months > 1 ? "s" : ""}`;
-    }
-
-    return `${start} - ${end} (${duration})`;
-  };
+  const months = (endDate ?? dayjs()).diff(startDate, "month");
+  const years = Math.floor(months / 12);
+  const remainingMonths = months % 12;
+  const duration = [
+    years > 0 && t("experiences.years", {
+      count: years,
+    }),
+    (remainingMonths > 0 || years === 0) && t("experiences.months", {
+      count: remainingMonths,
+    }),
+  ].filter(Boolean).join(" ");
 
   return (
     <span
       className="text-sm text-base-content/70"
     >
-      {formatDateRange(experience)}
+      {`${start} - ${end} (${duration})`}
     </span>
   );
 };

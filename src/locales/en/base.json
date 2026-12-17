@@ -112,6 +112,9 @@
     "description": "My journey through various roles and companies in web development.",
     "current": "Current",
     "present": "Present",
+    "date": "{{date, datetime(month: short; year: numeric)}}",
+    "years": "{{count, number(style: unit; unit: year; unitDisplay: long)}}",
+    "months": "{{count, number(style: unit; unit: month; unitDisplay: long)}}",
     "projects": "Projects"
   },
   "skills": {
@@ -151,8 +154,10 @@
     "description": "Have a project in mind or want to discuss opportunities? I'd love to hear from you."
   },
   "about": {
+    "heading": "About Me",
+    "subtitle": "Front-end developer specializing in Vue.js and TypeScript",
     "title": "My Developer Journey",
-    "description": "I'm a full-stack developer with over {{years}} years of experience, specializing in frontend technologies with Vue.js and React ecosystems. I've built web applications for various industries including project management, e-commerce, and media platforms. My strongest skills are in <vue>Vue/Nuxt</vue>, <react>React/Next</react>, <typescript>TypeScript</typescript>, and modern CSS with <tailwind>Tailwind</tailwind>, but I'm comfortable working across the stack when needed."
+    "description": "I have been developing web applications since {{startYear}}, with a focus on front-end development. My work spans project management tools and platforms for e-commerce, media, and sports betting. Most of my experience is in building user interfaces and shared components with <tech>Vue.js</tech> and <tech>TypeScript</tech>. I also work with <greenTech>Nuxt</greenTech>, <tech>React, Next.js</tech>, and <tech>Tailwind CSS</tech>. On selected projects, I have contributed to back-end development with <greenTech>Node.js</greenTech>."
   },
   "message": {
     "labels": {
@@ -172,6 +177,19 @@
   },
   "cv": {
     "experiences": {
+      "fortuna": {
+        "position": "Senior Front-end Developer",
+        "place": "Fortuna Entertainment Group / Prague",
+        "description": "Front-end development of internal sports betting tools, backlog refinement, sprint planning, Jira ticket creation, and release management with Jenkins.",
+        "projects": {
+          "beton": {
+            "description": "Internal application for traders to set odds and manage betting markets, built with Vue 3, Pinia, and TanStack Query."
+          },
+          "backfeg": {
+            "description": "Shared Vue component library with reusable tables, form controls, and menus, tested with Vitest and documented in Storybook."
+          }
+        }
+      },
       "designeo": {
         "position": "Front-end developer",
         "place": "Designeo / Prague",

@@ -6,10 +6,13 @@ import TimelineDateHeader from "@/components/experiences/timeline-date-header";
 import {
   Experience,
 } from "@/constants/cv";
+import {
+  Translate,
+} from "@/types";
 
 interface ExperienceItemProps {
   experience: Experience;
-  t: (key: string) => string;
+  t: Translate;
   index: number;
 }
 

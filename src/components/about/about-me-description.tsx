@@ -1,6 +1,5 @@
 "use client";
 
-import dayjs from "dayjs";
 import {
   last,
 } from "lodash-es";
@@ -13,27 +12,21 @@ import {
 } from "@/constants/cv";
 
 const AboutMeDescription = () => {
-  const years = Math.ceil(dayjs().diff(last(EXPERIENCES)!.startDate, "year", true));
+  const startYear = last(EXPERIENCES)!.startDate.year();
 
   return (
     <Trans
       i18nKey="about.description"
       values={{
-        years,
+        startYear,
       }}
       components={{
-        vue: <span
+        tech: <span
           className="font-semibold text-primary"
-             />,
-        react: <span
-          className="font-semibold text-primary"
-               />,
-        typescript: <span
-          className="font-semibold text-primary"
-                    />,
-        tailwind: <span
-          className="font-semibold text-primary"
-                  />,
+              />,
+        greenTech: <span
+          className="font-semibold text-primary [html[data-theme=light]_&]:text-green-800"
+                   />,
       }}
     />
   );

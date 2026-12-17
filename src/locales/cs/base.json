@@ -139,6 +139,9 @@
     "description": "Má cesta různými rolemi a společnostmi ve webovém vývoji.",
     "current": "Současné",
     "present": "Současnost",
+    "date": "{{date, datetime(month: short; year: numeric)}}",
+    "years": "{{count, number(style: unit; unit: year; unitDisplay: long)}}",
+    "months": "{{count, number(style: unit; unit: month; unitDisplay: long)}}",
     "projects": "Projekty"
   },
   "skills": {
@@ -167,11 +170,26 @@
     "fallback": "Prosím vyberte úrovně pro filtrování dovedností."
   },
   "about": {
+    "heading": "O mně",
+    "subtitle": "Frontendový vývojář se zaměřením na Vue.js a TypeScript",
     "title": "Má vývojářská cesta",
-    "description": "Jsem full-stack vývojář s více než {{years}} lety zkušeností, specializující se na frontend technologie s Vue.js a React ekosystémy. Vytvářel jsem webové aplikace pro různá odvětví včetně projektového managementu, e-commerce a mediálních platforem. Mé nejsilnější dovednosti jsou v <vue>Vue/Nuxt</vue>, <react>React/Next</react>, <typescript>TypeScript</typescript> a moderním CSS s <tailwind>Tailwind</tailwind>, ale pohodlně pracuji napříč celým stackem, když je to potřeba."
+    "description": "Od roku {{startYear}} se věnuji vývoji webových aplikací se zaměřením na frontend. Pracoval jsem na nástrojích pro řízení projektů i na platformách pro e-commerce, média a sportovní sázení. Nejvíce zkušeností mám s vývojem uživatelských rozhraní a sdílených komponent ve <tech>Vue.js</tech> a <tech>TypeScriptu</tech>. Při práci využívám také <greenTech>Nuxt</greenTech>, <tech>React, Next.js</tech> a <tech>Tailwind CSS</tech>. Na vybraných projektech jsem se podílel i na vývoji backendu v <greenTech>Node.js</greenTech>."
   },
   "cv": {
     "experiences": {
+      "fortuna": {
+        "position": "Senior front-end vývojář",
+        "place": "Fortuna Entertainment Group / Praha",
+        "description": "Vývoj front-endu interních nástrojů pro sportovní sázení, upřesňování požadavků, plánování sprintů, příprava úkolů v Jiře a správa releasů v Jenkinsu.",
+        "projects": {
+          "beton": {
+            "description": "Interní aplikace, ve které bookmakeři nastavují kurzy a spravují sázkovou nabídku. Využívá Vue 3, Pinia a TanStack Query."
+          },
+          "backfeg": {
+            "description": "Sdílená knihovna komponent pro Vue s tabulkami, formulářovými prvky a nabídkami. Součástí jsou testy ve Vitestu a dokumentace ve Storybooku."
+          }
+        }
+      },
       "designeo": {
         "position": "Front-end vývojář",
         "place": "Designeo / Praha",
