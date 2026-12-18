@@ -15,6 +15,15 @@ import {
   AsyncParams,
 } from "@/types";
 
+const EXPERTISE = [
+  "Vue.js",
+  "Nuxt",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "Node.js",
+];
 
 const HomePage = async ({
   params,
@@ -44,6 +53,12 @@ const HomePage = async ({
       jobTitle: t("cv.experiences.fortuna.position"),
       description: t("about.subtitle"),
       url: SITE_URL,
+      image: `${SITE_URL}/tomas-richtr.jpg`,
+      knowsAbout: EXPERTISE,
+      knowsLanguage: [
+        "Czech",
+        "English",
+      ],
       address: {
         "@type": "PostalAddress",
         addressLocality: city,
