@@ -13,13 +13,18 @@ import {
 import {
   ROUTE,
 } from "@/constants/route";
+import {
+  localizePath,
+} from "@/utils/locale";
 
 interface SkillFiltersProps {
+  locale?: string;
   t: (key: string) => string;
   selectedDegrees: number[];
 }
 
 const SkillFilters = ({
+  locale,
   t,
   selectedDegrees,
 }: SkillFiltersProps) => {
@@ -60,7 +65,7 @@ const SkillFilters = ({
 
           return (
             <Link
-              href={ROUTE.SKILLS(newSelectedDegrees)}
+              href={localizePath(locale, ROUTE.SKILLS(newSelectedDegrees))}
               key={degree}
               className="w-full"
             >

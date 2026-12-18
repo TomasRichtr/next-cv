@@ -23,6 +23,9 @@ import {
   sendEmail,
 } from "@/utils/email";
 import {
+  localizePath,
+} from "@/utils/locale";
+import {
   buildAdminEmail,
   buildUserEmail,
 } from "@/utils/message";
@@ -104,7 +107,7 @@ export const submitMessage = async (
       sendEmail(adminMailOptions),
       sendEmail(userMailOptions),
     ]);
-    redirectPath = `${ROUTE.CONTACT}?success=true`;
+    redirectPath = `${localizePath(locale, ROUTE.CONTACT)}?success=true`;
   } catch (err) {
     if (!(err instanceof Error) || !err.message) {
       throw err;

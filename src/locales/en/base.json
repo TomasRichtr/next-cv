@@ -104,8 +104,22 @@
   },
   "loading": "Loading...",
   "home": {
-    "role": "Web / iOS / Android Developer",
-    "status": "Working on it...👷‍"
+    "role": "Senior Front-end Developer",
+    "status": "Vue.js and TypeScript specialist based in Prague."
+  },
+  "metadata": {
+    "home": {
+      "title": "Tomáš Richtr | Senior Front-end Developer, Prague",
+      "description": "Senior front-end developer in Prague specialising in Vue.js and TypeScript. CV, work experience, tech stack and references."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with Tomáš Richtr — front-end developer in Prague. Email, phone, LinkedIn and GitHub."
+    },
+    "references": {
+      "title": "References",
+      "description": "What colleagues and clients say about working with Tomáš Richtr, senior front-end developer."
+    }
   },
   "experiences": {
     "title": "Professional Experiences",

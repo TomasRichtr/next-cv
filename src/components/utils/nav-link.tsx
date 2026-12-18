@@ -18,6 +18,9 @@ import {
   Colors, Styles,
 } from "@/types/theme";
 import {
+  localizePath,
+} from "@/utils/locale";
+import {
   getBtnColor, getBtnStyle,
 } from "@/utils/styles";
 
@@ -44,6 +47,7 @@ const NavLink = ({
   const hasUnsavedChanges = useAppSelector(state => state.reference.hasUnsavedChanges);
 
   const localePattern = new RegExp(`^/(${LOCALES.join("|")})`);
+  const currentLocale = path.match(localePattern)?.[1];
   const sanitizedPath = path.replace(localePattern, "");
 
   const normalizedPath = sanitizedPath || "/";
@@ -96,7 +100,7 @@ const NavLink = ({
     <Link
       data-overlay={dataOverlay}
       className={getNavLinkStyles()}
-      href={href}
+      href={localizePath(currentLocale, href)}
     >
       {children}
     </Link>

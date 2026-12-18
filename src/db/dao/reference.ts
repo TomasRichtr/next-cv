@@ -1,4 +1,8 @@
 import {
+  cache,
+} from "react";
+
+import {
   ReferenceWithUser,
 } from "@/types/reference";
 
@@ -39,6 +43,12 @@ export const getReferenceById = async (id: number): Promise<ReferenceWithUser | 
   const result = await db.query(query, [id]);
   return result.rows[0] || null;
 };
+
+export const getCachedReferenceById = cache(async (id: string): Promise<ReferenceWithUser | null> => {
+  const referenceId = Number(id);
+
+  return Number.isInteger(referenceId) ? getReferenceById(referenceId) : null;
+});
 
 export const getReferencesWithUsers = async (): Promise<ReferenceWithUser[]> => {
   const query = `

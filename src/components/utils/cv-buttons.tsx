@@ -14,6 +14,9 @@ import CvDownloadButton from "@/components/utils/cv-download-button";
 import {
   ROUTE,
 } from "@/constants/route";
+import {
+  localizePath,
+} from "@/utils/locale";
 
 export const CvButtons = () => {
   const {
@@ -120,12 +123,12 @@ export const CvButtons = () => {
 
   const handleNextClick = () => {
     if (nextRoute) {
-      router.push(nextRoute.route);
+      router.push(localizePath(locale, nextRoute.route));
     }
   };
   const handlePreviousClick = () => {
     if (previousRoute) {
-      router.push(previousRoute.route);
+      router.push(localizePath(locale, previousRoute.route));
     }
   };
 

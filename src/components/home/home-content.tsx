@@ -1,4 +1,6 @@
-import SlideIn from "@/components/animators/slide-in";
+import {
+  NAME,
+} from "@/constants";
 
 interface HomeContentProps {
   roleText: string;
@@ -13,17 +15,22 @@ const HomeContent = ({
     <div
       className="text-center h-[50vh] absolute bottom-0 flex flex-col justify-center items-center"
     >
-      <h2>
-        <SlideIn>
+      <h1>
+        <span
+          className="block"
+        >
+          {NAME}
+        </span>
+        <span
+          className="block text-4xl"
+        >
           {roleText}
-        </SlideIn>
-      </h2>
+        </span>
+      </h1>
       <p
         className="text-secondary mt-2"
       >
-        <SlideIn>
-          {statusText}
-        </SlideIn>
+        {statusText}
       </p>
     </div>
   );

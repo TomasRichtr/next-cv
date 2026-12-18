@@ -2,26 +2,20 @@ import {
   ReactNode,
 } from "react";
 
-import SlideIn from "@/components/animators/slide-in";
-
 interface PageWrapperProps {
   children: ReactNode;
   title?: string;
   description?: string;
   className?: string;
+  as?: "h1" | "h2";
 }
 const PageWrapper = ({
   children,
   title,
   description,
   className = "",
+  as: Heading = "h1",
 }: PageWrapperProps) => {
-  const animatedTitle = (
-    <SlideIn>
-      {title}
-    </SlideIn>
-  );
-
   return (
     <>
       <div
@@ -35,26 +29,17 @@ const PageWrapper = ({
               className="w-full mb-10 text-center"
             >
               {title && (
-              <>
-                <h2
-                  className="hidden lg:inline-block text-primary"
-                >
-                  {animatedTitle}
-                </h2>
-                <h3
-                  className="inline-block lg:hidden text-primary"
-                >
-                  {animatedTitle}
-                </h3>
-              </>
+              <Heading
+                className="inline-block page-title text-primary"
+              >
+                {title}
+              </Heading>
               )}
               {description && (
               <p
                 className="text-secondary mt-2"
               >
-                <SlideIn>
-                  {description}
-                </SlideIn>
+                {description}
               </p>
               )}
             </div>

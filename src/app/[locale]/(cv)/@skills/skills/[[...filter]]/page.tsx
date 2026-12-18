@@ -48,11 +48,13 @@ const SkillsPage = async ({
 
   return (
     <PageWrapper
+      as="h2"
       title={t("skills.title")}
       description={t("skills.description")}
       className="pt-30"
     >
       <SkillFilters
+        locale={locale}
         selectedDegrees={selectedDegrees}
         t={t}
       />

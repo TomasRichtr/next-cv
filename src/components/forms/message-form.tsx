@@ -26,6 +26,9 @@ import {
 import {
   Colors,
 } from "@/types/theme";
+import {
+  localizePath,
+} from "@/utils/locale";
 
 import TextAreaInput from "./inputs/text-area-input";
 import TextInput from "./inputs/text-input";
@@ -59,11 +62,12 @@ const MessageForm = ({
     if (!showSuccess) return;
     const timer = setTimeout(() => {
       setShowSuccess(false);
-      router.replace(ROUTE.CONTACT);
+      router.replace(localizePath(i18n.language, ROUTE.CONTACT));
     }, 5000);
     return () => clearTimeout(timer);
   }, [
     showSuccess,
+    i18n.language,
     router,
   ]);
 

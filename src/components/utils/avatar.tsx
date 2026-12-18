@@ -3,6 +3,9 @@ import Image, {
 } from "next/image";
 
 import {
+  NAME,
+} from "@/constants";
+import {
   Colors,
   Sizes,
 } from "@/types/theme";
@@ -65,7 +68,7 @@ const Avatar = ({
         {image && (
           <Image
             src={image}
-            alt="avatar photo"
+            alt={NAME}
             className="object-cover"
             style={{
               objectPosition: `${offset.x}px ${offset.y}px`,

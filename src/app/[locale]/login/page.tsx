@@ -8,6 +8,11 @@ import {
 import {
   LoginMode,
 } from "@/types/user";
+import {
+  NOINDEX,
+} from "@/utils/metadata";
+
+export const metadata = NOINDEX;
 
 const LoginPage = async ({
   params,

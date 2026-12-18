@@ -29,7 +29,8 @@ const MainFooter = ({
           className="flex gap-1"
         >
           <span>
-            ©2025
+            ©
+            {new Date().getFullYear()}
           </span>
           <span
             className="font-medium flex gap-1"

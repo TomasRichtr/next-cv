@@ -9,8 +9,13 @@ import {
   LoginMode,
 } from "@/types/user";
 import {
+  NOINDEX,
+} from "@/utils/metadata";
+import {
   Shield, protectPage,
 } from "@/utils/protectPage";
+
+export const metadata = NOINDEX;
 
 const SignUpPage = async ({
   params,

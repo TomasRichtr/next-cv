@@ -19,6 +19,7 @@ const AboutPage = async ({
 
   return (
     <PageWrapper
+      as="h2"
       title={t("about.heading")}
       description={t("about.subtitle")}
       className="pt-30 mx-0!"

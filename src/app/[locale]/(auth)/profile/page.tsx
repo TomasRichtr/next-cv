@@ -9,6 +9,11 @@ import initTranslations from "@/locales/i18n";
 import {
   AsyncParams,
 } from "@/types";
+import {
+  NOINDEX,
+} from "@/utils/metadata";
+
+export const metadata = NOINDEX;
 
 const MODAL_ID = "delete-user";
 

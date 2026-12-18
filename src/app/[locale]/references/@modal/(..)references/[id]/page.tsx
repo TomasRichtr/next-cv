@@ -1,7 +1,3 @@
-import {
-  notFound,
-} from "next/navigation";
-
 import ReferenceItem from "@/components/reference/reference-item";
 import Modal from "@/components/utils/modal";
 import ModalRouter from "@/components/utils/modal-router";
@@ -12,7 +8,7 @@ import {
   verifyAuthSession,
 } from "@/db/auth";
 import {
-  getReferenceById,
+  getCachedReferenceById,
 } from "@/db/dao/reference";
 import initTranslations from "@/locales/i18n";
 import {
@@ -44,10 +40,10 @@ const ReferencesModal = async ({
     user,
   } = await verifyAuthSession();
 
-  const reference = await getReferenceById(+id);
+  const reference = await getCachedReferenceById(id);
 
   if (!reference) {
-    notFound();
+    return null;
   }
 
   const modalId = `reference-${id}`;

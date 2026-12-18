@@ -18,6 +18,7 @@ const ExperiencePage = async ({
 
   return (
     <PageWrapper
+      as="h2"
       title={t("experiences.title")}
       description={t("experiences.description")}
       className="pt-30"

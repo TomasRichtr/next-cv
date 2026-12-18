@@ -33,8 +33,8 @@ const MainHeader = async ({
         <NavLink
           href={ROUTE.HOME}
         >
-          <h5
-            className="px-3.5"
+          <span
+            className="px-3.5 text-xl font-semibold"
           >
             <span
               className="hidden xl:inline truncate"
@@ -46,7 +46,7 @@ const MainHeader = async ({
             >
               {APP_TITLE_SHORT}
             </span>
-          </h5>
+          </span>
         </NavLink>
         <div
           className="hidden lg:block"

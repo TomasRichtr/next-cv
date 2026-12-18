@@ -32,11 +32,11 @@ const HeaderDrawer = ({
         <div
           className="drawer-header"
         >
-          <h5
-            className="drawer-title text-primary"
+          <p
+            className="drawer-title text-primary text-xl font-semibold"
           >
             {APP_TITLE}
-          </h5>
+          </p>
           <button
             type="button"
             className="btn btn-text px-0!"

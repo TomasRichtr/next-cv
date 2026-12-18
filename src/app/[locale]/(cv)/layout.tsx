@@ -7,6 +7,15 @@ import ScrollToSection from "@/components/utils/scroll-to-section";
 import {
   Sections,
 } from "@/constants/cv";
+import {
+  ROUTE,
+} from "@/constants/route";
+import {
+  AsyncParams,
+} from "@/types";
+import {
+  getPageMetadata,
+} from "@/utils/metadata";
 
 interface CvLayoutProps {
   about: ReactNode;
@@ -14,6 +23,10 @@ interface CvLayoutProps {
   experiences: ReactNode;
   children: ReactNode;
 }
+
+export const generateMetadata = ({
+  params,
+}: AsyncParams) => getPageMetadata(params, ROUTE.HOME);
 
 const CvLayout = ({
   about, skills, experiences, children,

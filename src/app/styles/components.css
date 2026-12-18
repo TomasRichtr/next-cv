@@ -26,6 +26,10 @@ h5 {
   @apply text-xl font-semibold;
 }
 
+.page-title {
+  @apply text-3xl font-semibold lg:text-4xl lg:font-bold;
+}
+
 a.link, button.link {
   @apply hover:text-primary!;
 }

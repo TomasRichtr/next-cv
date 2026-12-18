@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useParams,
   useRouter,
 } from "next/navigation";
 import {
@@ -10,6 +11,9 @@ import {
 import {
   sleep,
 } from "@/utils";
+import {
+  localizePath,
+} from "@/utils/locale";
 
 interface ModalOpenerProps {
   modalId: string;
@@ -24,6 +28,9 @@ const ModalRouter = ({
   }
 
   const router = useRouter();
+  const {
+    locale,
+  } = useParams<{ locale?: string }>();
 
   useEffect(() => {
     const setModalRouting = async () => {
@@ -38,7 +45,7 @@ const ModalRouter = ({
       const closeButtons = document.querySelectorAll<HTMLButtonElement>(".close-overlay");
       closeButtons.forEach((button) => {
         button.onclick = () => {
-          router.push(rootRoute);
+          router.push(localizePath(locale, rootRoute));
           overlay?.remove();
         };
       });
@@ -48,6 +55,7 @@ const ModalRouter = ({
   }, [
     modalId,
     rootRoute,
+    locale,
     router,
   ]);
 

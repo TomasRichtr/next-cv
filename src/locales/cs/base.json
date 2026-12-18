@@ -12,7 +12,7 @@
     "home": "Domů",
     "login": "Přihlášení",
     "user": "Uživatel",
-    "experience": "Zkušenosti",
+    "experiences": "Zkušenosti",
     "skills": "Dovednosti",
     "contact": "Kontakt",
     "references": "Reference",
@@ -104,8 +104,22 @@
   },
   "loading": "Načítání...",
   "home": {
-    "role": "Web / iOS / Android Vývojář",
-    "status": "Pracuji na tom...👷‍"
+    "role": "Senior front-end vývojář",
+    "status": "Specialista na Vue.js a TypeScript z Prahy."
+  },
+  "metadata": {
+    "home": {
+      "title": "Tomáš Richtr | Senior front-end vývojář, Praha",
+      "description": "Senior front-end vývojář v Praze se zaměřením na Vue.js a TypeScript. Životopis, pracovní zkušenosti, technologie a reference."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "Spojte se s Tomášem Richtrem, front-end vývojářem z Prahy. E-mail, telefon, LinkedIn a GitHub."
+    },
+    "references": {
+      "title": "Reference",
+      "description": "Co říkají kolegové a klienti na spolupráci s Tomášem Richtrem, senior front-end vývojářem."
+    }
   },
   "references": {
     "label": "Zanechte svou reference",
