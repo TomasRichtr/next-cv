@@ -6,4 +6,4 @@ export const NAME = "Tomáš Richtr";
 
 export const APP_TITLE = `${NAME} - CV`;
 
-export const SITE_URL = "https://tomasrichtr.pro";
+export const SITE_URL = "https://www.tomasrichtr.pro";
